@@ -1,0 +1,341 @@
+/* Actionable Knowledge - Popup Styles
+   Design: Apple-inspired, Clean & Purposeful
+   Colors: Bleumer (dusty blue-violet) & Prune Terre (earthy plum)
+*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Primary Palette - Bleumer & Prune Terre */
+  --ak-bleumer: #7C9CB5;
+  --ak-bleumer-light: #A8C0D4;
+  --ak-bleumer-dark: #5B7A94;
+  --ak-prune: #8B6B7C;
+  --ak-prune-light: #B08E9D;
+  --ak-prune-dark: #6B4D5C;
+
+  /* Neutral Palette - Apple-style */
+  --ak-black: #1d1d1f;
+  --ak-gray-1: #424245;
+  --ak-gray-2: #6e6e73;
+  --ak-gray-3: #86868b;
+  --ak-gray-4: #d2d2d7;
+  --ak-gray-5: #f5f5f7;
+  --ak-white: #ffffff;
+
+  /* Semantic Colors */
+  --ak-success: #34c759;
+  --ak-warning: #ff9f0a;
+  --ak-error: #ff3b30;
+
+  /* Action Types */
+  --ak-hypothesis: var(--ak-bleumer);
+  --ak-action: var(--ak-success);
+  --ak-reflection: var(--ak-prune);
+
+  /* Typography */
+  --ak-font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+
+  /* Animation */
+  --ak-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ak-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+  font-family: var(--ak-font);
+  background: var(--ak-white);
+  min-width: 320px;
+  color: var(--ak-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ak-popup {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+}
+
+/* Header */
+.ak-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 0.5px solid var(--ak-gray-4);
+}
+
+.ak-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ak-black);
+  letter-spacing: -0.02em;
+}
+
+.ak-logo svg {
+  opacity: 1;
+}
+
+.ak-refresh {
+  background: var(--ak-gray-5);
+  border: none;
+  color: var(--ak-gray-2);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s var(--ak-ease);
+}
+
+.ak-refresh:hover {
+  background: var(--ak-gray-4);
+  color: var(--ak-black);
+}
+
+.ak-refresh.spinning svg {
+  animation: spin 0.6s var(--ak-ease);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Stats */
+.ak-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 20px;
+  gap: 16px;
+  border-bottom: 0.5px solid var(--ak-gray-4);
+  background: var(--ak-gray-5);
+}
+
+.ak-stat {
+  text-align: center;
+}
+
+.ak-stat-value {
+  display: block;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--ak-black);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.ak-stat-value.ak-stat-completed {
+  color: var(--ak-success);
+}
+
+.ak-stat-label {
+  font-size: 11px;
+  color: var(--ak-gray-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Today Section */
+.ak-today {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.ak-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ak-gray-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.ak-today-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Today Item */
+.ak-today-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--ak-gray-5);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s var(--ak-ease);
+  border: 1px solid transparent;
+}
+
+.ak-today-item:hover {
+  background: var(--ak-white);
+  border-color: var(--ak-gray-4);
+  transform: translateY(-1px);
+}
+
+.ak-today-node {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--ak-gray-4);
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: var(--ak-white);
+  transition: all 0.2s var(--ak-ease);
+}
+
+.ak-today-node.pending {
+  border-color: var(--ak-gray-4);
+}
+
+.ak-today-node.overdue {
+  border-color: var(--ak-error);
+  background: rgba(255, 59, 48, 0.1);
+}
+
+.ak-today-node.completed {
+  border-color: var(--ak-success);
+  background: var(--ak-success);
+}
+
+.ak-today-node.hypothesis {
+  border-color: var(--ak-bleumer);
+}
+
+.ak-today-node.action {
+  border-color: var(--ak-success);
+}
+
+.ak-today-node.reflection {
+  border-color: var(--ak-prune);
+}
+
+.ak-today-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ak-today-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ak-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+  letter-spacing: -0.01em;
+}
+
+.ak-today-chain {
+  font-size: 12px;
+  color: var(--ak-gray-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ak-today-status {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.ak-today-status.overdue {
+  background: rgba(255, 59, 48, 0.12);
+  color: var(--ak-error);
+}
+
+.ak-today-status.due-today {
+  background: rgba(255, 159, 10, 0.12);
+  color: #cc7f08;
+}
+
+/* Empty State */
+.ak-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.ak-empty-icon {
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.ak-empty-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ak-black);
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.ak-empty-hint {
+  font-size: 13px;
+  color: var(--ak-gray-2);
+  max-width: 200px;
+  line-height: 1.5;
+}
+
+/* Footer */
+.ak-popup-footer {
+  padding: 16px 20px;
+  border-top: 0.5px solid var(--ak-gray-4);
+}
+
+.ak-dashboard-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, var(--ak-bleumer) 0%, var(--ak-bleumer-dark) 100%);
+  color: var(--ak-white);
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s var(--ak-ease);
+  letter-spacing: -0.01em;
+  box-shadow: 0 1px 3px rgba(124, 156, 181, 0.3);
+}
+
+.ak-dashboard-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(124, 156, 181, 0.4);
+}
+
+.ak-dashboard-link:active {
+  transform: scale(0.98);
+}
+
+/* No items today */
+.ak-no-today {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--ak-gray-2);
+  font-size: 14px;
+  background: var(--ak-gray-5);
+  border-radius: 12px;
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actionable Knowledge</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="ak-popup">
+    <header class="ak-popup-header">
+      <div class="ak-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="#7C9CB5" stroke-width="2" fill="none"/>
+          <path d="M8 12h8M12 8v8" stroke="#7C9CB5" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Actionable</span>
+      </div>
+      <button class="ak-refresh" id="refreshBtn" title="Refresh">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 4v6h-6M1 20v-6h6"/>
+          <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+        </svg>
+      </button>
+    </header>
+    
+    <section class="ak-stats" id="stats">
+      <div class="ak-stat">
+        <span class="ak-stat-value" id="activeCount">-</span>
+        <span class="ak-stat-label">Active</span>
+      </div>
+      <div class="ak-stat">
+        <span class="ak-stat-value" id="todayCount">-</span>
+        <span class="ak-stat-label">Due Today</span>
+      </div>
+      <div class="ak-stat">
+        <span class="ak-stat-value ak-stat-completed" id="completedCount">-</span>
+        <span class="ak-stat-label">Completed</span>
+      </div>
+    </section>
+    
+    <section class="ak-today" id="todaySection">
+      <h3 class="ak-section-title">Today's Actions</h3>
+      <div class="ak-today-list" id="todayList">
+        <!-- Dynamic content -->
+      </div>
+    </section>
+    
+    <section class="ak-empty" id="emptyState" style="display: none;">
+      <div class="ak-empty-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#d2d2d7" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 12h8M12 8v8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="ak-empty-text">No active chains yet</p>
+      <p class="ak-empty-hint">Highlight text on any page to create your first action chain</p>
+    </section>
+    
+    <footer class="ak-popup-footer">
+      <a href="dashboard.html" class="ak-dashboard-link" id="dashboardLink">
+        Open Dashboard
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

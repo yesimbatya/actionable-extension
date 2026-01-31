@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actionable Knowledge Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="ak-dashboard">
+    <!-- Sidebar -->
+    <aside class="ak-sidebar">
+      <div class="ak-sidebar-header">
+        <div class="ak-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#7C9CB5" stroke-width="2" fill="none"/>
+            <path d="M8 12h8M12 8v8" stroke="#7C9CB5" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Actionable</span>
+        </div>
+      </div>
+      
+      <nav class="ak-nav">
+        <button class="ak-nav-item active" data-view="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9"/>
+            <rect x="14" y="3" width="7" height="5"/>
+            <rect x="14" y="12" width="7" height="9"/>
+            <rect x="3" y="16" width="7" height="5"/>
+          </svg>
+          Overview
+        </button>
+        <button class="ak-nav-item" data-view="chains">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="12" r="3"/>
+            <line x1="9" y1="12" x2="15" y2="12"/>
+          </svg>
+          All Chains
+        </button>
+        <button class="ak-nav-item" data-view="analytics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Analytics
+        </button>
+        <button class="ak-nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Settings
+        </button>
+      </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="ak-main">
+      <!-- Overview View -->
+      <section class="ak-view" id="overviewView">
+        <header class="ak-view-header">
+          <h1>Overview</h1>
+          <span class="ak-date" id="currentDate"></span>
+        </header>
+        
+        <div class="ak-stats-grid" id="overviewStats">
+          <div class="ak-stat-card">
+            <span class="ak-stat-card-value" id="statActive">0</span>
+            <span class="ak-stat-card-label">Active Chains</span>
+          </div>
+          <div class="ak-stat-card">
+            <span class="ak-stat-card-value ak-text-green" id="statCompleted">0</span>
+            <span class="ak-stat-card-label">Completed</span>
+          </div>
+          <div class="ak-stat-card">
+            <span class="ak-stat-card-value" id="statPending">0</span>
+            <span class="ak-stat-card-label">Pending Nodes</span>
+          </div>
+          <div class="ak-stat-card">
+            <span class="ak-stat-card-value ak-text-red" id="statOverdue">0</span>
+            <span class="ak-stat-card-label">Overdue</span>
+          </div>
+        </div>
+        
+        <div class="ak-section">
+          <h2 class="ak-section-title">This Week</h2>
+          <div class="ak-week-chains" id="weekChains">
+            <!-- Dynamic content -->
+          </div>
+        </div>
+      </section>
+      
+      <!-- All Chains View -->
+      <section class="ak-view" id="chainsView" style="display: none;">
+        <header class="ak-view-header">
+          <h1>All Chains</h1>
+          <div class="ak-header-actions">
+            <div class="ak-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="searchInput" placeholder="Search chains..." class="ak-search-input">
+            </div>
+            <div class="ak-filters">
+              <button class="ak-filter active" data-filter="all">All</button>
+              <button class="ak-filter" data-filter="active">Active</button>
+              <button class="ak-filter" data-filter="completed">Completed</button>
+              <button class="ak-filter" data-filter="archived">Archived</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="ak-chains-list" id="chainsList">
+          <!-- Dynamic content -->
+        </div>
+      </section>
+      
+      <!-- Analytics View -->
+      <section class="ak-view" id="analyticsView" style="display: none;">
+        <header class="ak-view-header">
+          <h1>Analytics</h1>
+        </header>
+
+        <div class="ak-analytics-grid">
+          <div class="ak-analytics-card">
+            <h3>Completion Rate</h3>
+            <div class="ak-big-number" id="completionRate">0%</div>
+            <p class="ak-analytics-sub">of all milestones completed</p>
+          </div>
+
+          <div class="ak-analytics-card">
+            <h3>Average Chain Duration</h3>
+            <div class="ak-big-number" id="avgDuration">0 days</div>
+            <p class="ak-analytics-sub">from creation to completion</p>
+          </div>
+
+          <div class="ak-analytics-card">
+            <h3>Current Streak</h3>
+            <div class="ak-big-number ak-streak-number">
+              <span id="currentStreak">0</span>
+              <span class="ak-streak-fire" id="streakFire">🔥</span>
+            </div>
+            <p class="ak-analytics-sub">days in a row</p>
+          </div>
+
+          <div class="ak-analytics-card">
+            <h3>Longest Streak</h3>
+            <div class="ak-big-number" id="longestStreak">0</div>
+            <p class="ak-analytics-sub">personal best</p>
+          </div>
+
+          <div class="ak-analytics-card ak-analytics-card-wide">
+            <h3>Top Reasons for Skipping</h3>
+            <div class="ak-skip-reasons" id="skipReasons">
+              <!-- Dynamic content -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings View -->
+      <section class="ak-view" id="settingsView" style="display: none;">
+        <header class="ak-view-header">
+          <h1>Settings</h1>
+        </header>
+
+        <div class="ak-settings-grid">
+          <div class="ak-settings-card">
+            <h3>Notifications</h3>
+            <div class="ak-setting-item">
+              <label class="ak-toggle-label">
+                <span>Daily reminders</span>
+                <input type="checkbox" id="notificationsToggle" class="ak-toggle">
+                <span class="ak-toggle-slider"></span>
+              </label>
+              <p class="ak-setting-desc">Get notified about overdue and due-today milestones</p>
+            </div>
+          </div>
+
+          <div class="ak-settings-card">
+            <h3>Data Management</h3>
+            <div class="ak-setting-item">
+              <p class="ak-setting-desc">Export your chains and settings as a JSON file for backup</p>
+              <button class="ak-btn ak-btn-secondary" id="exportBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Export Data
+              </button>
+            </div>
+            <div class="ak-setting-item">
+              <p class="ak-setting-desc">Import chains from a backup file (merges with existing)</p>
+              <label class="ak-btn ak-btn-secondary ak-file-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                Import Data
+                <input type="file" id="importInput" accept=".json" style="display: none;">
+              </label>
+            </div>
+          </div>
+
+          <div class="ak-settings-card">
+            <h3>Keyboard Shortcuts</h3>
+            <div class="ak-shortcuts-list">
+              <div class="ak-shortcut">
+                <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd>
+                <span>Open popup</span>
+              </div>
+              <div class="ak-shortcut">
+                <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd>
+                <span>Open dashboard</span>
+              </div>
+              <div class="ak-shortcut">
+                <kbd>Esc</kbd>
+                <span>Close modals</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+    <!-- Chain Detail Modal -->
+    <div class="ak-modal-overlay" id="chainModal" style="display: none;">
+      <div class="ak-detail-modal">
+        <div class="ak-detail-header">
+          <h2 id="modalTitle">Chain Details</h2>
+          <button class="ak-modal-close" id="closeModal">&times;</button>
+        </div>
+        <div class="ak-detail-body" id="modalBody">
+          <!-- Dynamic content -->
+        </div>
+        <div class="ak-detail-footer" id="modalFooter">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+    </div>
+    
+    <!-- Reflection Modal -->
+    <div class="ak-modal-overlay" id="reflectionModal" style="display: none;">
+      <div class="ak-reflection-modal">
+        <div class="ak-reflection-header">
+          <h2>Why didn't you complete this?</h2>
+        </div>
+        <div class="ak-reflection-body">
+          <div class="ak-reflection-options" id="reflectionOptions">
+            <button class="ak-reflection-option" data-reason="too-busy">
+              <span class="ak-reflection-icon">⏰</span>
+              Too busy
+            </button>
+            <button class="ak-reflection-option" data-reason="lost-interest">
+              <span class="ak-reflection-icon">😐</span>
+              Lost interest
+            </button>
+            <button class="ak-reflection-option" data-reason="too-hard">
+              <span class="ak-reflection-icon">🏔️</span>
+              Too difficult
+            </button>
+            <button class="ak-reflection-option" data-reason="unclear">
+              <span class="ak-reflection-icon">❓</span>
+              Unclear what to do
+            </button>
+            <button class="ak-reflection-option" data-reason="other">
+              <span class="ak-reflection-icon">💭</span>
+              Other reason
+            </button>
+          </div>
+          
+          <div class="ak-reflection-followup" id="reflectionFollowup" style="display: none;">
+            <p>Would you like to reschedule this milestone?</p>
+            <div class="ak-reflection-actions">
+              <button class="ak-btn ak-btn-secondary" id="rescheduleBtn">
+                <span>Yes, reschedule</span>
+              </button>
+              <button class="ak-btn ak-btn-ghost" id="dismissBtn">
+                No, dismiss it
+              </button>
+            </div>
+          </div>
+          
+          <div class="ak-reschedule-form" id="rescheduleForm" style="display: none;">
+            <label>New timeframe (weeks from now):</label>
+            <input type="number" id="rescheduleWeeks" min="1" max="12" value="2">
+            <button class="ak-btn ak-btn-primary" id="confirmReschedule">Confirm Reschedule</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="dashboard.js"></script>
+</body>
+</html>
